@@ -1,5 +1,9 @@
 # LeadRelay AI
 
+[Open the live demo](https://leadrelay-ai-beta.vercel.app)
+
+Use fictional data only. The hosted demo uses simulated AI, SMS and CRM, with temporary SQLite storage shared by visitors on each instance. Dashboard refreshes drive processing. The Vercel deployment is a separate snapshot.
+
 A reliability-focused AI automation system for insurance
 lead qualification, SMS webhook processing and CRM handoffs.
 
