@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadRelay AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <span class="logo" aria-hidden="true">↗</span>
+        <strong>LeadRelay AI</strong>
+    </div>
+
+    <nav>
+        <button class="nav-button active" data-page="conversations">
+            <span class="nav-icon" aria-hidden="true">◫</span>Conversations
+        </button>
+        <button class="nav-button" data-page="reliability">
+            <span class="nav-icon" aria-hidden="true">⌁</span>Reliability lab
+        </button>
+        <button class="nav-button" data-page="history">
+            <span class="nav-icon" aria-hidden="true">≡</span>Message history
+        </button>
+        <a class="nav-button" href="/docs" target="_blank" rel="noopener">
+            <span class="nav-icon" aria-hidden="true">⌘</span>API documentation <span class="external" aria-hidden="true">↗</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status" id="provider">Connecting...</span>
+        <small id="ai-provider">SMS / CRM sandbox</small>
+        <button class="secondary" id="reset">Reset demo</button>
+    </div>
+</aside>
+
+<main class="workspace">
+
+    <header class="topbar">
+        <h1 id="page-title">Conversations</h1>
+        <span class="mode"><span class="status-dot"></span> SMS / CRM sandbox</span>
+    </header>
+
+    <section class="metrics" aria-label="Live metrics">
+        <div class="metric">
+            <span>Incoming messages</span>
+            <strong id="received">0</strong>
+        </div>
+
+        <div class="metric">
+            <span>SMS accepted</span>
+            <strong id="sent">0</strong>
+        </div>
+
+        <div class="metric highlight">
+            <span>Duplicates blocked</span>
+            <strong id="duplicates">0</strong>
+        </div>
+
+        <div class="metric">
+            <span>Qualified leads</span>
+            <strong id="qualified">0</strong>
+            <small><span id="crm">0</span> CRM syncs</small>
+        </div>
+
+        <div class="metric">
+            <span>Needs review</span>
+            <strong id="review">0</strong>
+        </div>
+    </section>
+
+    <section class="page active" id="conversations">
+
+        <div class="work-grid">
+
+            <section class="panel compose-panel">
+                <h2>Incoming message</h2>
+                <p>Simulate an insurance customer enquiry.</p>
+
+                <form id="form">
+                    <label for="phone">Demo contact</label>
+                    <select id="phone">
+                        <option value="+12025550101">+1 (202) 555-0101</option>
+                        <option value="+12025550102">+1 (202) 555-0102</option>
+                        <option value="+12025550103">+1 (202) 555-0103</option>
+                    </select>
+
+                    <label for="body">Message</label>
+                    <textarea id="body" rows="3" required
+                              maxlength="1600">I need auto insurance.</textarea>
+
+                    <div class="chips">
+                        <button type="button" data-message="I need auto insurance.">
+                            Insurance enquiry
+                        </button>
+
+                        <button type="button" data-message="My ZIP is 78701.">
+                            ZIP response
+                        </button>
+
+                        <button type="button" data-message="STOP">
+                            STOP
+                        </button>
+                    </div>
+
+                    <button class="primary" type="submit">
+                        <span>Send new webhook</span><span aria-hidden="true">↗</span>
+                    </button>
+                </form>
+
+                <p id="feedback" role="status">Ready to receive a message.</p>
+
+                <details>
+                    <summary>Webhook payload</summary>
+                    <pre id="payload">No webhook received.</pre>
+                </details>
+            </section>
+
+            <section class="panel chat-panel">
+                <div class="panel-heading">
+                    <h2>Live conversation</h2>
+                    <span class="tag" id="contact">Selected contact</span>
+                </div>
+
+                <div class="conversation" id="conversation" role="log" aria-label="Conversation messages">
+                    <div class="empty">Send a message to start a conversation.</div>
+                </div>
+
+                <div class="provider-count">
+                    <strong id="actual-sms">0</strong> simulated SMS requests accepted
+                    · <strong id="ai-calls">0</strong> AI provider requests
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <section class="page" id="reliability">
+
+        <div class="work-grid">
+            <section class="panel">
+                <h2>Duplicate prevention</h2>
+                <p>Replay the last message without changing its ID.</p>
+
+                <div class="replay">
+                    <button id="replay" class="secondary" disabled>
+                        Replay last event
+                    </button>
+                    <button id="burst" class="secondary" disabled>
+                        Replay ×10 simultaneously
+                    </button>
+                </div>
+
+                <p id="replay-status" role="status" class="muted">Send a webhook before replaying it.</p>
+                <hr>
+
+                <h2>Failure injection</h2>
+
+                <button class="fault" id="ai-fault">
+                    <span>
+                        <strong>AI API unavailable</strong>
+                        <small>Simulate one HTTP 503 error</small>
+                    </span>
+                </button>
+
+                <button class="fault" id="sms-fault">
+                    <span>
+                        <strong>Ambiguous SMS acceptance</strong>
+                        <small>Accept request, then return HTTP 502</small>
+                    </span>
+                </button>
+
+                <p id="fault-status" role="status">No fault armed.</p>
+            </section>
+
+            <section class="panel">
+                <h2>External API integration</h2>
+                <p>Validate a US ZIP using Zippopotam.us.</p>
+
+                <label for="zip">US ZIP code</label>
+
+                <div class="zip-row">
+                    <input id="zip" value="78701" maxlength="5"
+                           inputmode="numeric">
+                    <button id="lookup" class="secondary">Look up</button>
+                </div>
+
+                <p id="zip-status" role="status">Internet connection required.</p>
+            </section>
+        </div>
+    </section>
+
+    <section class="page" id="history">
+
+        <section class="panel table-panel">
+            <div class="panel-heading">
+                <h2>Message ledger</h2>
+                <span class="tag" id="database">SQLite</span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Message ID</th>
+                            <th>Contact</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Attempts</th>
+                            <th>CRM</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger">
+                        <tr><td colspan="6">No messages yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><h2>Live event stream</h2><span class="tag">Auto refresh</span></div>
+            <div class="events" id="events">
+                <div class="empty">Waiting for events.</div>
+            </div>
+        </section>
+    </section>
+
+</main>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>
